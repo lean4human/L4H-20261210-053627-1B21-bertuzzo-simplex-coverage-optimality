@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053627-1B21-bertuzzo-simplex-coverage-optimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be a finite field with $q$ elements and let $k\\ge 2$. Set $n=(q^k-1)/(q-1)$. Let $S\\in K^{k\\times n}$ be a simplex generator obtained by choosing one nonzero representative of each one-dimensional subspace of $K^k$ as a column. For a matrix $M$, draw its column positions independently and uniformly with replacement. Let $T_M$ be the first number of draws at which the sampled columns span $K^k$. Prove that every rank-$k$ matrix $G\\in K^{k\\times n}$ satisfies $\\mathbb{E}[T_S]\\le \\mathbb{E}[T_G]$.",
+          "title": "Bertuzzo–Ravagnani–Yaakobi Conjecture 3.2 on optimal coverage depth of simplex codes",
+          "value": "Theorem 3.1 gives the simplex mean as $k+\\sum_{i=1}^{k}\\frac{q^{i-1}-1}{q^k-q^{i-1}}$. The conjecture identifies this value as the minimum over all linear codes with the same field, dimension, and length, and the simplex attains it."
+        },
+        "zh": {
+          "statement": "设 $K$ 为有 $q$ 个元素的有限域，$k\\ge 2$，并令 $n=(q^k-1)/(q-1)$。从 $K^k$ 的每个一维子空间各取一个非零代表元作列，得到单纯形码生成矩阵 $S\\in K^{k\\times n}$。对矩阵 $M$，独立、均匀且有放回地抽取其列位置。令 $T_M$ 为抽到的列首次张成 $K^k$ 时的抽取次数。证明对每个秩为 $k$ 的矩阵 $G\\in K^{k\\times n}$，均有 $\\mathbb{E}[T_S]\\le \\mathbb{E}[T_G]$。",
+          "title": "Bertuzzo–Ravagnani–Yaakobi 猜想 3.2：单纯形码的覆盖深度最优性",
+          "value": "定理 3.1 给出单纯形码的期望 $k+\\sum_{i=1}^{k}\\frac{q^{i-1}-1}{q^k-q^{i-1}}$。猜想断言，这个值是同一有限域上所有相同维数和码长的线性码的最小期望，并由单纯形码达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Bertuzzo",
+          "Alberto Ravagnani",
+          "Eitan Yaakobi"
+        ],
+        "locator": "§3, Conjecture 3.2, p. 5. §2 states Problem A on p. 3 and Problem B on p. 4. The simplex construction and Theorem 3.1 start on p. 4.",
+        "path": "README.md",
+        "prior_credit": "Bertuzzo, Ravagnani, and Yaakobi posed Conjecture 3.2 in arXiv:2603.06489v1. Their Theorem 3.1 computes the simplex mean. TrureTuring’s fixed Lean theorem SimplexCoverageOptimality.result proves the comparison with all full-rank competitor matrices at simplex length.",
+        "revision": "4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
+        "sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe"
+      },
+      "state": "preparing",
+      "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
+    }
+  }
 }
