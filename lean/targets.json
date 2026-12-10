@@ -24,6 +24,30 @@
           "value": "定理 3.1 给出单纯形码的期望 $k+\\sum_{i=1}^{k}\\frac{q^{i-1}-1}{q^k-q^{i-1}}$。猜想断言，这个值是同一有限域上所有相同维数和码长的线性码的最小期望，并由单纯形码达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The range begins at dimension two and includes the smallest field of order two. A zero-length prefix has trivial span. Multiplicity and zero columns remain part of the physical sampling alphabet whenever the generator has full rank.",
+        "correspondence": {
+          "conclusion": "The simplex mean is at most the mean for every full-rank competitor. Theorem 3.1 supplies the value of the simplex mean, and the simplex construction supplies an attaining code.",
+          "correspondence": "The frozen proposition quantifies over matrices of the same field, dimension and length and compares the expected full-span times in Problem A. Proposition 2.1 identifies these expectations with the corresponding row-space codes used in Problem B.",
+          "definitions": "The columns of a simplex generator represent the lines of the ambient vector space. Physical column positions carry the independent uniform product measure. The recovery time is the least prefix length with full span.",
+          "hypotheses": "The field is finite, the dimension is at least two, and both matrices have simplex length. The competitor has full rank. Every simplex column is nonzero and the index-to-line map is bijective.",
+          "reviewer": "site-review-jO8p4VBb6ELxfO3QfiJXCYzuerounV5b5tBtZ7TMHcs",
+          "scope": "The registration covers Conjecture 3.2 at simplex length. Its claims are minimization and attainment across simplex parameters. The other parameter regimes and the general approximation directions occur separately in Section 8.",
+          "source_statement": "Conjecture 3.2 on page 5 says that the q-ary simplex code solves Problem B at simplex length. Problem A on page 3 supplies the sampling model, and Problem B on page 4 asks for the minimum and a code attaining it."
+        },
+        "dependencies": "Section 2 fixes the sampling law and row-space invariance. Section 3 gives simplex construction and the value of its mean. Full span for each matrix makes the stopping expectation finite, which gives the real integrals their intended meaning.",
+        "domains": "Lean uses a finite field K, natural dimension, row indices Fin dimension, and physical column positions Fin n, where n is the projective point count. The column vectors are functions from Fin dimension to K.",
+        "evidence": {
+          "audit_sha256": "4a36ae1ac1a2ce9e6ef635bfc479826dce69f2374cdbe6e53213d87c8e8b535b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2131d9a3ba11a5448a1f9af1edf3e5815a75afb1e9ea6a3740b9ddcb493b470a"
+        },
+        "nonvacuity": "The projective lines partition the nonzero vectors into classes of size q minus one. Choosing one vector per class gives a simplex matrix of the required length that spans via the coordinate lines. That matrix is itself an admissible full-rank competitor.",
+        "preparer": "site-publication-4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
+        "reviewer": "site-review-jO8p4VBb6ELxfO3QfiJXCYzuerounV5b5tBtZ7TMHcs",
+        "source_sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe",
+        "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
+      },
       "source": {
         "authors": [
           "Matteo Bertuzzo",
@@ -36,7 +60,7 @@
         "revision": "4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
         "sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
     }
   }

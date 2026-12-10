@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a finite field with $q$ elements and let $k\\ge 2$. Set $n=(q^k-1)/(q-1)$.",
+      "id": "finite-field-dimension-and-length",
+      "lean_fragment": "∀ {K : Type*} [Field K] [Fintype K]\n    (dimension : ℕ) (dimension_bound : 2 ≤ dimension)\n    (generator simplex : Matrix (Fin dimension)\n      (Fin ((Fintype.card K ^ dimension - 1) / (Fintype.card K - 1))) K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S\\in K^{k\\times n}$ be a simplex generator obtained by choosing one nonzero representative of each one-dimensional subspace of $K^k$ as a column.",
+      "id": "simplex-generator",
+      "lean_fragment": "(simplex_nonzero : ∀ index, simplex.col index ≠ 0)\n    (simplex_complete : Function.Bijective\n      (fun index => Projectivization.mk K (simplex.col index) (simplex_nonzero index)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a matrix $M$, draw its column positions independently and uniformly with replacement.",
+      "id": "independent-uniform-physical-positions",
+      "lean_fragment": "Measure.infinitePi (fun _ => (PMF.ofFintype\n    (fun _ : alphabet => (Fintype.card alphabet : ℝ≥0∞)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_M$ be the first number of draws at which the sampled columns span $K^k$.",
+      "id": "first-full-span-time",
+      "lean_fragment": "if found : ∃ time : ℕ, (⊤ : Submodule K V) ≤\n      Submodule.span K (Set.range (fun index : Fin time => columns (sample index)))\n  then (Nat.find found : ℝ≥0∞)\n  else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The competing matrix $G$ can contain zero columns, repeated columns, and distinct columns that are nonzero scalar multiples. Every column position has probability $1/n$ on each draw, including positions containing zero or copies of other columns.",
+      "id": "full-rank-competitor-positions",
+      "lean_fragment": "(generator_rank : generator.rank = dimension)\n    (simplex_nonzero : ∀ index, simplex.col index ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every rank-$k$ matrix $G\\in K^{k\\times n}$ satisfies $\\mathbb{E}[T_S]\\le \\mathbb{E}[T_G]$.",
+      "id": "mean-inequality-and-attainment",
+      "lean_fragment": "    (∫ sample, (simplexCoverageRetrievalTime simplex.col sample).toReal\n      ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /\n        (Fintype.card K - 1)))) ≤\n    ∫ sample, (simplexCoverageRetrievalTime generator.col sample).toReal\n      ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /\n        (Fintype.card K - 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the comparison with every full-rank generator at the same parameters. Theorem 3.1 computes the simplex mean, so the comparison establishes that this value is the minimum and a simplex attains it.",
+      "credit": "Matteo Bertuzzo, Alberto Ravagnani, and Eitan Yaakobi gave Theorem 3.1 and posed Conjecture 3.2 in arXiv:2603.06489v1. The separate formal proof is TrureTuring’s SimplexCoverageOptimality.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "When all information strands must be recovered, the coverage depth is the expected number of uniformly sampled physical positions needed to reach full span. The paper asks which code minimizes that mean at simplex parameters.",
+      "statement": "Let $K$ be a finite field with $q$ elements and let $k\\ge 2$. Set $n=(q^k-1)/(q-1)$. Let $S\\in K^{k\\times n}$ be a simplex generator obtained by choosing one nonzero representative of each one-dimensional subspace of $K^k$ as a column. For a matrix $M$, draw its column positions independently and uniformly with replacement. Let $T_M$ be the first number of draws at which the sampled columns span $K^k$. Prove that every rank-$k$ matrix $G\\in K^{k\\times n}$ satisfies $\\mathbb{E}[T_S]\\le \\mathbb{E}[T_G]$.",
+      "title": "Bertuzzo–Ravagnani–Yaakobi Conjecture 3.2 on optimal coverage depth of simplex codes"
+    },
+    "zh": {
+      "contribution": "目标把单纯形码同相同参数下的每个满秩生成矩阵比较。论文定理 3.1 已算出单纯形码的期望，因此这一比较确立该值为最小期望，并由单纯形码达到。",
+      "credit": "Matteo Bertuzzo、Alberto Ravagnani 与 Eitan Yaakobi 在 arXiv:2603.06489v1 给出定理 3.1 并提出猜想 3.2。形式化证明来自 TrureTuring 提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中的 SimplexCoverageOptimality.result。",
+      "motivation": "当需要恢复全部信息链时，覆盖深度是均匀抽取列位置直至所抽列首次张成全空间所需次数的期望。论文询问单纯形码长度下哪个码使这一期望最小。",
+      "statement": "设 $K$ 为有 $q$ 个元素的有限域，$k\\ge 2$，并令 $n=(q^k-1)/(q-1)$。从 $K^k$ 的每个一维子空间各取一个非零代表元作列，得到单纯形码生成矩阵 $S\\in K^{k\\times n}$。对矩阵 $M$，独立、均匀且有放回地抽取其列位置。令 $T_M$ 为抽到的列首次张成 $K^k$ 时的抽取次数。证明对每个秩为 $k$ 的矩阵 $G\\in K^{k\\times n}$，均有 $\\mathbb{E}[T_S]\\le \\mathbb{E}[T_G]$。",
+      "title": "Bertuzzo–Ravagnani–Yaakobi 猜想 3.2：单纯形码的覆盖深度最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053627-1B21-bertuzzo-simplex-coverage-optimality",
+  "review_scope": {
+    "boundary_cases": "The range begins at dimension two and includes the smallest field of order two. A zero-length prefix has trivial span. Multiplicity and zero columns remain part of the physical sampling alphabet whenever the generator has full rank.",
+    "correspondence": {
+      "conclusion": "The simplex mean is at most the mean for every full-rank competitor. Theorem 3.1 supplies the value of the simplex mean, and the simplex construction supplies an attaining code.",
+      "correspondence": "The frozen proposition quantifies over matrices of the same field, dimension and length and compares the expected full-span times in Problem A. Proposition 2.1 identifies these expectations with the corresponding row-space codes used in Problem B.",
+      "definitions": "The columns of a simplex generator represent the lines of the ambient vector space. Physical column positions carry the independent uniform product measure. The recovery time is the least prefix length with full span.",
+      "hypotheses": "The field is finite, the dimension is at least two, and both matrices have simplex length. The competitor has full rank. Every simplex column is nonzero and the index-to-line map is bijective.",
+      "reviewer": "site-review-jO8p4VBb6ELxfO3QfiJXCYzuerounV5b5tBtZ7TMHcs",
+      "scope": "The registration covers Conjecture 3.2 at simplex length. Its claims are minimization and attainment across simplex parameters. The other parameter regimes and the general approximation directions occur separately in Section 8.",
+      "source_statement": "Conjecture 3.2 on page 5 says that the q-ary simplex code solves Problem B at simplex length. Problem A on page 3 supplies the sampling model, and Problem B on page 4 asks for the minimum and a code attaining it."
+    },
+    "dependencies": "Section 2 fixes the sampling law and row-space invariance. Section 3 gives simplex construction and the value of its mean. Full span for each matrix makes the stopping expectation finite, which gives the real integrals their intended meaning.",
+    "domains": "Lean uses a finite field K, natural dimension, row indices Fin dimension, and physical column positions Fin n, where n is the projective point count. The column vectors are functions from Fin dimension to K.",
+    "nonvacuity": "The projective lines partition the nonzero vectors into classes of size q minus one. Choosing one vector per class gives a simplex matrix of the required length that spans via the coordinate lines. That matrix is itself an admissible full-rank competitor.",
+    "preparer": "site-publication-4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
+    "reviewer": "site-review-jO8p4VBb6ELxfO3QfiJXCYzuerounV5b5tBtZ7TMHcs",
+    "source_sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe",
+    "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Bertuzzo",
+      "Alberto Ravagnani",
+      "Eitan Yaakobi"
+    ],
+    "locator": "§3, Conjecture 3.2, p. 5. §2 states Problem A on p. 3 and Problem B on p. 4. The simplex construction and Theorem 3.1 start on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Bertuzzo, Ravagnani, and Yaakobi posed Conjecture 3.2 in arXiv:2603.06489v1. Their Theorem 3.1 computes the simplex mean. TrureTuring’s fixed Lean theorem SimplexCoverageOptimality.result proves the comparison with all full-rank competitor matrices at simplex length.",
+    "revision": "4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
+    "sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe"
+  },
+  "source_digest": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe",
+  "sources": {
+    "README.md": {
+      "sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped ENNReal\n\n/-- Independent uniform draws from the physical column positions. -/\nnoncomputable def simplexCoverageUniformSamples (alphabet : Type*) [Fintype alphabet]\n    [Nonempty alphabet] [MeasurableSpace alphabet] : Measure (ℕ → alphabet) :=\n  Measure.infinitePi (fun _ => (PMF.ofFintype\n    (fun _ : alphabet => (Fintype.card alphabet : ℝ≥0∞)⁻¹) (by\n      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]\n      exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n        (ENNReal.natCast_ne_top _))).toMeasure)\n\nopen Classical in\n/-- The first draw count at which the sampled columns span the ambient space. -/\nnoncomputable def simplexCoverageRetrievalTime {K V alphabet : Type*}\n    [Field K] [AddCommGroup V] [Module K V]\n    (columns : alphabet → V) (sample : ℕ → alphabet) : ℝ≥0∞ :=\n  if found : ∃ time : ℕ, (⊤ : Submodule K V) ≤\n      Submodule.span K (Set.range (fun index : Fin time => columns (sample index)))\n  then (Nat.find found : ℝ≥0∞)\n  else ⊤\n\n/-- At simplex length a simplex generator attains the minimum mean retrieval time. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {K : Type*} [Field K] [Fintype K]\n    (dimension : ℕ) (dimension_bound : 2 ≤ dimension)\n    (generator simplex : Matrix (Fin dimension)\n      (Fin ((Fintype.card K ^ dimension - 1) / (Fintype.card K - 1))) K)\n    (generator_rank : generator.rank = dimension)\n    (simplex_nonzero : ∀ index, simplex.col index ≠ 0)\n    (simplex_complete : Function.Bijective\n      (fun index => Projectivization.mk K (simplex.col index) (simplex_nonzero index))),\n    letI : Nonempty (Fin ((Fintype.card K ^ dimension - 1) / (Fintype.card K - 1))) := by\n      have nonzero : (fun _ : Fin dimension => (1 : K)) ≠ 0 := by\n        intro vanishes\n        exact one_ne_zero (congrFun vanishes ⟨0, by omega⟩)\n      obtain ⟨index, _⟩ := simplex_complete.2 (Projectivization.mk K _ nonzero)\n      exact ⟨index⟩\n    (∫ sample, (simplexCoverageRetrievalTime simplex.col sample).toReal\n      ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /\n        (Fintype.card K - 1)))) ≤\n    ∫ sample, (simplexCoverageRetrievalTime generator.col sample).toReal\n      ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /\n        (Fintype.card K - 1)))\n",
+    "state": "preparing",
+    "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
+  },
+  "target_id": "proposition"
+}

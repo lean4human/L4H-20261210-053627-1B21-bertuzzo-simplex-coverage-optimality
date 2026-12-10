@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A finite field has at least two elements, so the denominator is positive and the natural quotient is exact.",
+      "clause": "finite-field-dimension-and-length",
+      "conclusion": "Both matrices are compared over the same field, with exactly the same row dimension and simplex column count.",
+      "definitions": "The field order is Fintype.card K, and Fin applied to the displayed quotient is the common column index type.",
+      "dependencies": "The comparison uses finite field cardinality and the projective point count from the simplex construction.",
+      "hypotheses": "The Section 2 bound k at most n follows at simplex length, since the quotient is the sum of k powers of q.",
+      "nonvacuity": "Partitioning the nonzero vectors into lines gives exactly this many points, so the index count admits a simplex generator.",
+      "quantifiers": "The outer binder ranges over finite fields and over every natural dimension at least two.",
+      "scope_and_credit": "Section 2 on page 3 sets the domain. Conjecture 3.2 on page 5 specializes the length to that of the simplex code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A representative of each coordinate line is available in every dimension covered and lies in the simplex column span.",
+      "clause": "simplex-generator",
+      "conclusion": "The simplex term in the inequality is computed using the specified representatives at their actual column positions.",
+      "definitions": "Projectivization.mk identifies nonzero vectors differing by a nonzero scalar, and thus records their one-dimensional subspace.",
+      "dependencies": "The line partition and projectivization connect the row dimension and the simplex length to the same construction.",
+      "hypotheses": "Every simplex column is nonzero. Injectivity and surjectivity require exactly one representative of each projective point.",
+      "nonvacuity": "The coordinate-line representatives are nonzero multiples of a basis, so the chosen simplex matrix has full column span.",
+      "quantifiers": "The target allows every simplex matrix whose physical indices map bijectively to the projective points.",
+      "scope_and_credit": "Section 3 on page 4 gives the authors’ representative construction used in their conjecture on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated position values, including consecutive draws of the same position, are permitted by the product space.",
+      "clause": "independent-uniform-physical-positions",
+      "conclusion": "Every position has mass one divided by the length at each draw, with repeated choices of the same position allowed.",
+      "definitions": "Measure.infinitePi uses the same finite uniform mass function at each time and makes the draws independent.",
+      "dependencies": "Normalization uses finite nonempty cardinality. The underlying column vectors are obtained only after sampling positions.",
+      "hypotheses": "The alphabet is inhabited via simplex surjectivity applied to the projective point of the nonzero all-ones vector.",
+      "nonvacuity": "The target obtains a column index from simplex completeness and constructs a normalized probability mass function.",
+      "quantifiers": "Each draw is indexed by a natural number and samples a position in the whole finite column index set.",
+      "scope_and_credit": "Problem A on page 3 specifies uniform draws with repetition. The frozen prose makes independence and position sampling explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix has bottom span. For dimension at least two every recovering prefix has length at least the dimension.",
+      "clause": "first-full-span-time",
+      "conclusion": "Nat.find returns the first successful length. The extended nonnegative stopping time takes infinity for paths with no successful prefix.",
+      "definitions": "Fin time selects the first time draws. The span of those columns contains the top submodule exactly when it is the entire ambient space.",
+      "dependencies": "Each basis position has positive probability. Waiting until this finite basis appears has finite mean and bounds the stopping time.",
+      "hypotheses": "The stopping rule works on any sampled path. Full span of the complete matrix supplies eventual recovery almost surely under the draw law.",
+      "nonvacuity": "A full-rank generator has basis positions. Sampling each of these positions eventually suffices for recovery.",
+      "quantifiers": "For each infinite sample and each matrix, the condition ranges over natural prefix lengths in draw order.",
+      "scope_and_credit": "Section 2, Problem A on page 3, defines recovery by spanning all standard basis vectors, equivalently attaining rank k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank k permits zero columns and parallel columns when the remaining columns still span the ambient space.",
+      "clause": "full-rank-competitor-positions",
+      "conclusion": "Zero or repeated columns may delay recovery, and their positions retain the same per-draw mass as all other positions.",
+      "definitions": "Rank records the dimension of the span of all generator columns. Physical Fin n indices preserve the multiplicities of column values.",
+      "dependencies": "The column-position measure is independent of the column values, and full rank ensures the availability of basis positions.",
+      "hypotheses": "The competitor has the full-rank premise. The column nonzero and projective bijection premises apply to the simplex matrix.",
+      "nonvacuity": "At q equal to two and k equal to two, the length is three and the two basis columns together with a zero column meet the rank premise.",
+      "quantifiers": "Every generator matrix of the stated rank is covered, with each physical column position sampled from the same alphabet.",
+      "scope_and_credit": "Problem A and the definition of the competitor class in Problem B admit all full-rank generators, as stated in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality, in particular when the two matrices coincide. Null paths of infinite stopping time do not affect the real expectations.",
+      "clause": "mean-inequality-and-attainment",
+      "conclusion": "The simplex mean appears on the lesser-or-equal side. The simplex itself is admissible, so this lower bound is attained.",
+      "definitions": "Both sides integrate the real value of the corresponding first-full-span stopping time under the identical position law.",
+      "dependencies": "Theorem 3.1 evaluates the attaining mean. The stopping-time probability bridge in the fixed theorem connects the tail sums with the real integrals.",
+      "hypotheses": "The competitor has full rank and the simplex spans through its projective representatives, so both stopping expectations are finite.",
+      "nonvacuity": "The basis waiting time has finite mean in the positive uniform law. Proposition 2.1 identifies each matrix mean with its generated code mean.",
+      "quantifiers": "The target compares the simplex mean to the mean of every admissible competitor for each field and dimension.",
+      "scope_and_credit": "The authors give the simplex mean in Theorem 3.1 and pose optimality in Conjecture 3.2. The fixed TrureTuring declaration proves the comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2131d9a3ba11a5448a1f9af1edf3e5815a75afb1e9ea6a3740b9ddcb493b470a",
+  "repository": "lean4human/L4H-20261210-053627-1B21-bertuzzo-simplex-coverage-optimality",
+  "reviewer_operation": "site-review-jO8p4VBb6ELxfO3QfiJXCYzuerounV5b5tBtZ7TMHcs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the finite field, dimension and exact length, the simplex representative construction, the physical independent draw law, the first full-span stopping time, the full competitor class and the universal inequality. At simplex length the simplex exists and has full rank, so the comparison establishes attainment in Problem B. Proposition 2.1 transfers the comparison from matrices to their row-space codes, and Theorem 3.1 already gives the attained value. Section 8 repeats the conjecture and identifies additional directions with other parameters or different outputs.",
+  "source_digest": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe",
+  "target_id": "proposition"
+}
