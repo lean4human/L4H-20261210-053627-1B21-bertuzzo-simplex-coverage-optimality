@@ -38,9 +38,9 @@ def wishpool_target_prop : Prop :=
         exact one_ne_zero (congrFun vanishes ⟨0, by omega⟩)
       obtain ⟨index, _⟩ := simplex_complete.2 (Projectivization.mk K _ nonzero)
       exact ⟨index⟩
-    (∫ sample, (simplexCoverageRetrievalTime simplex.col sample).toReal
+    (∫ sample, (simplexCoverageRetrievalTime (K := K) simplex.col sample).toReal
       ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /
         (Fintype.card K - 1)))) ≤
-    ∫ sample, (simplexCoverageRetrievalTime generator.col sample).toReal
+    ∫ sample, (simplexCoverageRetrievalTime (K := K) generator.col sample).toReal
       ∂simplexCoverageUniformSamples (Fin ((Fintype.card K ^ dimension - 1) /
         (Fintype.card K - 1)))
