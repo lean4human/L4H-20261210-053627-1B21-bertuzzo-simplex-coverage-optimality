@@ -33,11 +33,11 @@
         "locator": "§3, Conjecture 3.2, p. 5. §2 states Problem A on p. 3 and Problem B on p. 4. The simplex construction and Theorem 3.1 start on p. 4.",
         "path": "README.md",
         "prior_credit": "Bertuzzo, Ravagnani, and Yaakobi posed Conjecture 3.2 in arXiv:2603.06489v1. Their Theorem 3.1 computes the simplex mean. TrureTuring’s fixed Lean theorem SimplexCoverageOptimality.result proves the comparison with all full-rank competitor matrices at simplex length.",
-        "revision": "4312cdee22dc63f0e6bf61d5467c4cd1093ea8a2",
-        "sha256": "b77040b04f6081e1a0c191b04cebd4f5534be6e3a43835e04ec41c3fba4305fe"
+        "revision": "1656351bdd082084b5305fce320e9688b0346896",
+        "sha256": "67ca2c4136b671f99b4975db9b58f7398a31865bcd716713d882ccab0344ceac"
       },
       "state": "preparing",
-      "target_digest": "3dfcaaf54ac4533ec66219143aa8c05fb1f1c0738adfd0d34bf07bace062c9ca"
+      "target_digest": "cb93fc1a056da849314ba85f7b06907b65edbce2e4d008f5f1ffcd7264523c0b"
     }
   }
 }
