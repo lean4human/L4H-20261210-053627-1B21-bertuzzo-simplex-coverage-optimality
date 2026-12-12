@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest paper parameters are dimension two over the field of order two, giving three column positions.",
+      "clause": "finite-field-dimension-and-length",
+      "conclusion": "Both matrices have the same field, row count, and projective point count as their number of columns.",
+      "definitions": "The field size is the finite cardinality of the scalar field. The common length is the quotient that counts the lines of the ambient space.",
+      "dependencies": "The Lean domain uses a finite type with a field structure. Each prime power in the paper occurs as a finite field size.",
+      "hypotheses": "The field cardinality is at least two, so the denominator is positive. At the chosen length the upper bound on dimension in the paper is automatic.",
+      "nonvacuity": "For each admissible field and dimension the finite nonzero vectors partition into lines, which permits a simplex at the prescribed length.",
+      "quantifiers": "Every finite field and every natural dimension at least two are quantified before the two matrices are selected.",
+      "scope_and_credit": "The paper fixes its parameter range in Section Two and specifies the simplex length in Conjecture 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension two the condition includes all lines of the plane, with every column position mapping to a distinct line.",
+      "clause": "simplex-generator",
+      "conclusion": "Every allowed choice of representatives spans the ambient space because one representative lies on each coordinate axis.",
+      "definitions": "The projectivization map sends a nonzero vector to its one-dimensional subspace. Its bijectivity gives exactly one representative per line.",
+      "dependencies": "Lean uses Mathlib projectivization. Surjectivity also supplies a column index for the instance establishing a nonempty sampling alphabet.",
+      "hypotheses": "Every column of the simplex is nonzero. The distinct and exhaustive line conditions apply to the simplex matrix.",
+      "nonvacuity": "The projective lines are finite and each contains a nonzero vector, so the specified choice of all representatives exists.",
+      "quantifiers": "Any simplex matrix satisfying both representative conditions can be used on the left of the comparison.",
+      "scope_and_credit": "Section Three of the original paper uses these representatives to construct a simplex generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any individual position can recur, including a position whose column is zero or repeats a column value elsewhere.",
+      "clause": "independent-uniform-physical-positions",
+      "conclusion": "Both integrals average over sequences of independent indices, so unequal multiplicities of column values retain their actual probabilities.",
+      "definitions": "The law is a countable product of identical uniform probability measures on the finite physical index set.",
+      "dependencies": "The finite probability mass function gives equal mass to all indices. The infinite product implements successive independent draws.",
+      "hypotheses": "Each coordinate has probability one divided by the number of columns, and successive indices are independent with replacement.",
+      "nonvacuity": "The simplex length is positive and the target derives a nonempty finite index type before applying the uniform law.",
+      "quantifiers": "The same probability law is applied separately to each of the two matrices at the common number of column positions.",
+      "scope_and_credit": "Problem A counts repeated draws of physical columns. The geometric waiting times in Theorem 3.1 use the same sampling law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix has zero span. Consequently each successful sequence needs at least as many draws as the dimension.",
+      "clause": "first-full-span-time",
+      "conclusion": "The least qualifying prefix length is the number of draws until recovery. A sequence with no such prefix is assigned infinite time.",
+      "definitions": "The prefix of length equal to a given draw count uses precisely the indices strictly below that count. The recovery condition is that its span contains the whole ambient space.",
+      "dependencies": "Finite prefixes determine the recovery events. The geometric bound from independent basis blocks makes the stopping time integrable for both matrices.",
+      "hypotheses": "Full span is taken over the quantified scalar field. Both calls in the replacement specify that field explicitly.",
+      "nonvacuity": "For each full-spanning matrix, a prescribed basis sequence has positive probability in every disjoint block of the required length.",
+      "quantifiers": "The stopping functional is defined for each matrix and every sequence of sampled positions indexed by the natural numbers.",
+      "scope_and_credit": "Problem A gives the equivalent recovery tests of containing every standard basis vector and reaching full rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A drawn zero column contributes no vector direction but occupies a draw. Distinct indexed copies receive the same mass per position.",
+      "clause": "full-rank-competitor-positions",
+      "conclusion": "The comparison therefore includes full-rank competitors having zero columns, literal repeats, or nonzero scalar-parallel columns.",
+      "definitions": "Each competitor is a generator for its row-space code. Sampling uses all its indexed columns, retaining their individual multiplicities.",
+      "dependencies": "Proposition 2.1 shows that changing generators by invertible row operations preserves each prefix rank and hence the expectation of its code.",
+      "hypotheses": "Full matrix rank is the sole structural constraint on the competitor. It ensures that its columns span the ambient space.",
+      "nonvacuity": "A basis padded with zero columns is an admissible competitor when extra positions are available. The simplex itself is also admissible.",
+      "quantifiers": "The right side ranges over every matrix of the given shape whose rank equals the row count.",
+      "scope_and_credit": "Problem B ranges over all linear codes of the fixed dimension and length, with each represented by a full-rank matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, including when the competitor is the simplex itself. The statement allows every field and dimension in the specified range.",
+      "clause": "mean-inequality-and-attainment",
+      "conclusion": "The weak inequality places the simplex mean on the left, as required for minimization. The simplex is an admissible attaining code.",
+      "definitions": "Each side integrates the real value of the first full-span time. Almost-sure finiteness and integrability give these integrals the meaning of the paper's expectations.",
+      "dependencies": "Theorem 3.1 supplies the explicit value of the attaining mean. The two calls to the stopping functional use the same scalar field as the matrices.",
+      "hypotheses": "Both expectations use the same finite field, dimension, column count, and physical sampling law. A prescribed basis block ensures finite expectation on each side.",
+      "nonvacuity": "The construction by representatives supplies a full-rank simplex, and Proposition 2.1 passes the matrix comparison to the space of codes.",
+      "quantifiers": "For every permissible simplex and every full-rank competitor of the same parameters, Lean states one universally quantified comparison.",
+      "scope_and_credit": "Conjecture 3.2 asks for optimality at simplex length. The original three authors compute the mean, and the registered Trureturing declaration proves the universal comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16e0a4fdf288c27024e904190c738ab243e9a3f79b18a1e516a24627a66bd398",
+  "repository": "lean4human/L4H-20261210-053627-1B21-bertuzzo-simplex-coverage-optimality",
+  "reviewer_operation": "site-review-LvgkHrk_iiFE986sWNqq3yUpifkmk6_InZD-maPeZHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the field and parameter range, construction of the simplex, sampling law, first recovery count, admissible competitors, and comparison of expectations. Conjecture 3.2 invokes the minimum and attainment in Problem B. At simplex length the specified representative construction is full rank, so it attains the bound stated in Lean. Theorem 3.1 supplies the attained value, while Proposition 2.1 identifies generator and code means. The surrounding questions outside this parameter regime and about general formulas or bounds have their own source coordinates.",
+  "source_digest": "67ca2c4136b671f99b4975db9b58f7398a31865bcd716713d882ccab0344ceac",
+  "target_id": "proposition"
+}
