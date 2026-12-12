@@ -24,6 +24,30 @@
           "value": "定理 3.1 给出单纯形码的期望 $k+\\sum_{i=1}^{k}\\frac{q^{i-1}-1}{q^k-q^{i-1}}$。猜想断言，这个值是同一有限域上所有相同维数和码长的线性码的最小期望，并由单纯形码达到。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two and the field of order two are included. Empty prefixes have trivial span, and full rank permits zero columns, repeated positions in the sample, and repeated or scalar-parallel columns in the competitor.",
+        "correspondence": {
+          "conclusion": "The simplex mean is at most every competitor mean, and its own code attains the minimum. Theorem 3.1 of the original paper gives the value of that mean.",
+          "correspondence": "Proposition 2.1 makes the mean invariant under a change of generator of the same code. The matrix comparison thus gives the code comparison in Problem B at the simplex parameters.",
+          "definitions": "A simplex generator has one nonzero column per projective line. The independent draws use physical column positions, and the recovery time is the first prefix length giving full span.",
+          "hypotheses": "Both matrices use the same finite field, dimension of at least two, and simplex length. The competitor has full rank and the simplex columns biject onto the projective lines.",
+          "reviewer": "site-review-LvgkHrk_iiFE986sWNqq3yUpifkmk6_InZD-maPeZHw",
+          "scope": "The comparison applies whenever the code length equals the projective point count. The classification outside the MDS and simplex regimes and the general bounds and approximation directions occur separately in Section Eight.",
+          "source_statement": "Conjecture 3.2 on page 5 asks whether the simplex code solves Problem B at its own length. Problem A on page 3 defines the mean, and Problem B on page 4 asks for both the minimum and an attaining code."
+        },
+        "dependencies": "Proposition 2.1 transfers expectations to codes, and Theorem 3.1 supplies the attained numerical formula. Independent blocks that each have a fixed positive probability of containing a prescribed basis sequence give finite expectations on both sides.",
+        "domains": "The indices are finite row and column position types over every finite field. The sample space is the space of sequences of physical column positions indexed by the natural numbers.",
+        "evidence": {
+          "audit_sha256": "24199d0117a21e05cc18bdace070d910bab8a6e512634b87a03e979a0c153836",
+          "owner_pull_request": 2,
+          "proposal_sha256": "16e0a4fdf288c27024e904190c738ab243e9a3f79b18a1e516a24627a66bd398"
+        },
+        "nonvacuity": "The projective lines partition the nonzero vectors into equally sized sets. Selecting a representative from every line gives the required number of columns and spans the ambient space through its coordinate axes.",
+        "preparer": "site-publication-1656351bdd082084b5305fce320e9688b0346896",
+        "reviewer": "site-review-LvgkHrk_iiFE986sWNqq3yUpifkmk6_InZD-maPeZHw",
+        "source_sha256": "67ca2c4136b671f99b4975db9b58f7398a31865bcd716713d882ccab0344ceac",
+        "target_digest": "cb93fc1a056da849314ba85f7b06907b65edbce2e4d008f5f1ffcd7264523c0b"
+      },
       "source": {
         "authors": [
           "Matteo Bertuzzo",
@@ -36,7 +60,7 @@
         "revision": "1656351bdd082084b5305fce320e9688b0346896",
         "sha256": "67ca2c4136b671f99b4975db9b58f7398a31865bcd716713d882ccab0344ceac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb93fc1a056da849314ba85f7b06907b65edbce2e4d008f5f1ffcd7264523c0b"
     }
   }
